@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F261B">
+  <title>Sushi Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__glow" aria-hidden="true"></div>
+      <div class="header__row">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню"><i></i><i></i><i></i></button>
+
+        <h1 class="logo">
+          <span class="logo__main">
+            <span class="logo__word">СУШИ</span>
+            <svg class="logo__heart" viewBox="0 0 120 112" aria-hidden="true">
+              <defs>
+                <clipPath id="hdrHeartClip">
+                  <path d="M60 98 C56 95 10 64 10 34 C10 17 23 6 38 6 C48 6 56 12 60 20 C64 12 72 6 82 6 C97 6 110 17 110 34 C110 64 64 95 60 98 Z"/>
+                </clipPath>
+                <linearGradient id="heart3dFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FF5551"/>
+                  <stop offset="55%" stop-color="#E62625"/>
+                  <stop offset="100%" stop-color="#9E1111"/>
+                </linearGradient>
+                <linearGradient id="heartGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M60 108 C55 104 5 71 5 39 C5 19 20 6 38 6 C48 6 56 11 60 18 C64 11 72 6 82 6 C100 6 115 19 115 39 C115 71 65 104 60 108 Z" fill="rgba(0,0,0,0.35)"/>
+              <path d="M60 105 C55 101 5 68 5 36 C5 16 20 3 38 3 C48 3 56 8 60 15 C64 8 72 3 82 3 C100 3 115 16 115 36 C115 68 65 101 60 105 Z" fill="#D5E8D4"/>
+              <path d="M60 103 C55 99 5 66 5 34 C5 14 20 1 38 1 C48 1 56 6 60 13 C64 6 72 1 82 1 C100 1 115 14 115 34 C115 66 65 99 60 103 Z" fill="#ffffff"/>
+              <g clip-path="url(#hdrHeartClip)">
+                <rect width="120" height="108" fill="url(#heart3dFill)"/>
+                <path d="M2 28 Q 34 38, 66 20" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                <path d="M4 46 Q 48 56, 98 22" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                <path d="M16 64 Q 62 72, 114 34" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                <path d="M32 82 Q 74 86, 112 54" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                <ellipse cx="60" cy="18" rx="46" ry="16" fill="url(#heartGloss)"/>
+              </g>
+            </svg>
+            <span class="logo__word">LOVE</span>
+          </span>
+          <small>сеть магазинов японской кухни</small>
+        </h1>
+
+        <button class="zone-pill" id="zoneHeaderBtn" type="button" aria-label="Выбрать район доставки">
+          <span class="zone-pill__dot" id="kitchenDot"></span>
+          <span class="zone-pill__name" id="headerZoneName">Лесной</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-wrap__ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search" id="search" type="search" placeholder="Поиск сетов и ингредиентов..." autocomplete="off">
+        </div>
+      </div>
+
+      <div class="top-perk" id="topPerk">
+        <div class="top-perk__row">
+          <span id="topPerkText">Лесной · до бесплатной доставки</span>
+          <b id="topPerkLeft">1 000 ₽</b>
+        </div>
+        <div class="top-perk__bar"><i id="topPerkFill"></i></div>
+      </div>
+    </header>
+
+    <div class="live-tracker" id="liveTracker" hidden></div>
+
+    <section class="stories-strip" id="storiesStrip" aria-label="Акции и подборки"></section>
+
+    <nav class="categories" id="categories"></nav>
+
+    <div class="smart-filters" id="smartFilters">
+      <button type="button" class="filter-pill active" data-filter="all">Все</button>
+      <button type="button" class="filter-pill" data-filter="hit">🔥 Хиты</button>
+      <button type="button" class="filter-pill" data-filter="grill">🧀 Запечённые</button>
+      <button type="button" class="filter-pill" data-filter="big">👑 На компанию</button>
+      <button type="button" class="filter-pill" data-filter="budget">💸 До 2 200 ₽</button>
+    </div>
+
+    <button class="cartbar" id="cartBar" type="button" hidden>
+      <span class="cartbar__left"><span class="cartbar__badge" id="cartCount">0</span><span>Корзина</span></span>
+      <b id="cartTotal">0 ₽</b>
+    </button>
+
+    <main>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Ничего не нашлось</p>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button type="button" class="on" data-nav="catalog">
+      <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      <span>Каталог</span>
+    </button>
+    <button type="button" data-nav="cart">
+      <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+      <span>Корзина</span>
+    </button>
+    <button type="button" data-nav="orders">
+      <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+      <span>Заказы</span>
+    </button>
+    <button type="button" data-nav="fav">
+      <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+      <span>Избранное</span>
+    </button>
+    <button type="button" data-nav="profile">
+      <span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <span>Профиль</span>
+    </button>
+  </nav>
+
+  <aside class="side-menu" id="sideMenu" aria-hidden="true">
+    <div class="side-menu__top">
+      <button class="side-menu__user" type="button" data-nav="profile" aria-label="Профиль"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+      <div class="side-menu__shop">
+        <b>Ваш магазин</b>
+        <small>Лесной | ул. Пушкина, 8Б</small>
+      </div>
+      <button class="side-menu__close" id="sideClose" type="button" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="side-menu__links">
+      <button type="button" data-nav="franchise">ФРАНШИЗА</button>
+      <button type="button" data-nav="promo">АКЦИИ</button>
+    </div>
+    <div class="side-menu__grid" id="sideGrid"></div>
+    <div class="side-menu__foot">
+      <a class="side-menu__phone" href="tel:+79804757788"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 (980) 475-77-88</a>
+      <div class="side-menu__actions">
+        <button type="button" data-nav="shops"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Магазины</button>
+        <button type="button" data-nav="fav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Избранное</button>
+        <button type="button" data-nav="delivery"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Доставка</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <section class="sheet" id="zoneSheet" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <h2 class="sheet__title">Район доставки</h2>
+    <p class="sheet__sub">Выберите ваш населённый пункт — мы автоматически рассчитаем условия бесплатной доставки</p>
+    <div id="zoneList"></div>
+  </section>
+
+  <section class="sheet" id="favSheet" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <h2 class="sheet__title">Избранное</h2>
+    <div id="favItems"></div>
+  </section>
+
+  <section class="sheet" id="ordersSheet" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <h2 class="sheet__title">История заказов</h2>
+    <div id="ordersList"></div>
+  </section>
+
+  <section class="sheet" id="infoSheet" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <div id="infoContent"></div>
+  </section>
+
+  <section class="sheet" id="profileSheet" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <h2 class="sheet__title" id="profileGreeting">Профиль</h2>
+    <form id="profileForm" novalidate>
+      <h3>Данные для быстрого заказа</h3>
+      <input name="name" placeholder="Ваше имя" autocomplete="name">
+      <input name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+      <input name="street" placeholder="Улица и дом" autocomplete="street-address">
+      <div class="addr-grid">
+        <input name="entrance" placeholder="Подъезд">
+        <input name="floor" placeholder="Этаж">
+        <input name="flat" placeholder="Квартира">
+        <input name="intercom" placeholder="Домофон">
+      </div>
+      <button class="btn" type="submit">Сохранить данные</button>
+      <p class="error" id="profileMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="sheet" id="productSheet" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <div id="productContent"></div>
+  </section>
+
+  <section class="sheet" id="cartSheet" aria-hidden="true">
+    <div class="sheet__handle" aria-hidden="true"></div>
+    <button class="sheet__close" type="button" data-close aria-label="Закрыть">✕</button>
+    <h2 class="sheet__title">Ваш заказ</h2>
+
+    <div class="segmented receive-seg" id="receiveModeSeg">
+      <label><input type="radio" name="receiveMode" value="Доставка" checked><span>🚚 Доставка</span></label>
+      <label><input type="radio" name="receiveMode" value="Самовывоз"><span>🏪 Самовывоз</span></label>
+    </div>
+
+    <div class="delivery" id="deliveryBox">
+      <p id="deliveryText"></p>
+      <div class="progress"><i id="deliveryProgress"></i></div>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="row card">
+      <div>
+        <b>Приборы</b>
+        <small>Палочки, соус, имбирь, васаби</small>
+      </div>
+      <div class="stepper">
+        <button type="button" id="personsMinus">−</button>
+        <span id="persons">1</span>
+        <button type="button" id="personsPlus">+</button>
+      </div>
+    </div>
+
+    <h3>Добавить к заказу</h3>
+    <div class="extras" id="extras"></div>
+
+    <form id="orderForm" novalidate>
+      <div id="upsellBox"></div>
+
+      <h3>Промокод</h3>
+      <div class="promo-row">
+        <input id="promoInput" name="promo" placeholder="Введите промокод (LOVE10)" autocomplete="off">
+        <button type="button" class="promo-btn" id="applyPromoBtn">Применить</button>
+      </div>
+      <p class="promo-status" id="promoStatus"></p>
+
+      <h3 id="receiveHeading">Доставка</h3>
+      <input name="name" placeholder="Ваше имя" autocomplete="name">
+      <input name="phone" id="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+
+      <div id="deliveryFields">
+        <button type="button" class="zone-selector" id="cartZoneBtn">
+          <div>
+            <small>Зона доставки</small>
+            <b id="cartZoneLabel">Лесной · бесплатно от 1 000 ₽</b>
+          </div>
+          <span class="zone-selector__action">Изменить</span>
+        </button>
+
+        <input name="street" id="streetInput" placeholder="Улица и номер дома *" autocomplete="street-address" required>
+        <div class="addr-grid">
+          <input name="entrance" placeholder="Подъезд">
+          <input name="floor" placeholder="Этаж">
+          <input name="flat" placeholder="Квартира">
+          <input name="intercom" placeholder="Домофон">
+        </div>
+        <label class="private-check">
+          <input type="checkbox" name="privateHouse" id="privateHouse">
+          <span>Частный дом (без подъезда и квартиры)</span>
+        </label>
+      </div>
+
+      <div class="pickup-card" id="pickupBox" hidden>
+        <div class="pickup-card__head">
+          <span class="pickup-card__badge">Пункт самовывоза · 0 ₽</span>
+          <b>Суши Love — Лесной</b>
+        </div>
+        <p class="pickup-card__addr">Московская обл., п. Лесной, ул. Пушкина, 8Б</p>
+        <small class="pickup-card__coords">Координаты: 56.082198, 37.923593 · Ежедневно 10:00–23:00</small>
+        <div class="nav-apps" data-nav-links></div>
+      </div>
+
+      <div class="segmented" id="timeModeSeg">
+        <label><input type="radio" name="timeMode" value="Быстрее" checked><span>Как можно быстрее</span></label>
+        <label><input type="radio" name="timeMode" value="Ко времени"><span>Ко времени</span></label>
+      </div>
+      <input name="deliveryTime" id="deliveryTime" type="time" value="19:00" hidden>
+
+      <div class="segmented">
+        <label><input type="radio" name="payment" value="Картой курьеру" checked><span>Картой</span></label>
+        <label><input type="radio" name="payment" value="Наличными"><span>Наличными</span></label>
+        <label><input type="radio" name="payment" value="Перевод"><span>Перевод</span></label>
+      </div>
+
+      <textarea name="comment" rows="2" maxlength="300" placeholder="Комментарий к заказу"></textarea>
+
+      <p class="error" id="formError" role="alert"></p>
+      <div class="summary" id="summary"></div>
+      <button class="btn" id="submitBtn" type="submit">Заказать</button>
+    </form>
+  </section>
+
+  <div class="modal" id="storyModal" hidden>
+    <div class="story-box">
+      <div class="story-progress"><i id="storyProgressFill"></i></div>
+      <button class="story-close" id="storyClose" type="button" aria-label="Закрыть">✕</button>
+      <div class="story-body" id="storyBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal" hidden>
+    <div class="modal__box">
+      <div class="modal__icon">✓</div>
+      <h2>Заказ принят!</h2>
+      <p>Ожидайте ответ администратора</p>
+      <button class="btn" type="button" id="successClose">Отследить заказ</button>
+    </div>
+  </div>
+
+  <script src="splash.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
